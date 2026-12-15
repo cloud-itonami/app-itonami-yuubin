@@ -1,0 +1,2158 @@
+{
+  "actionTypes": {
+    "mark-release-buildable": {
+      "apiName": "mark-release-buildable",
+      "description": "Updates the buildable flag after verifying that workspace dependencies resolve correctly.",
+      "displayName": "Mark Release Buildable",
+      "operations": [
+        {
+          "objectTypeApiName": "YuubinRelease",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "buildDurationSeconds": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "BuildDurationSeconds",
+          "required": false,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "isBuildable": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsBuildable",
+          "required": true,
+          "typeClasses": []
+        },
+        "releaseId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ReleaseId",
+          "required": true,
+          "typeClasses": []
+        },
+        "releasedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ReleasedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        },
+        "version": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Version",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.mark-release-buildable",
+      "status": "ACTIVE"
+    },
+    "retry-failed-dispatch": {
+      "apiName": "retry-failed-dispatch",
+      "description": "Re-attempts a failed postal dispatch with incremented retry count.",
+      "displayName": "Retry Failed Dispatch",
+      "operations": [
+        {
+          "objectTypeApiName": "PostalDispatch",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "channel": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Channel",
+          "required": true,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "dispatchId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "DispatchId",
+          "required": true,
+          "typeClasses": []
+        },
+        "dispatchStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "DispatchStatus",
+          "required": true,
+          "typeClasses": []
+        },
+        "dispatchedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "DispatchedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "documentId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "DocumentId",
+          "required": false,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "retryCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "RetryCount",
+          "required": false,
+          "typeClasses": []
+        },
+        "trackingNumber": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "TrackingNumber",
+          "required": true,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.retry-failed-dispatch",
+      "status": "ACTIVE"
+    },
+    "run-a4-normalization": {
+      "apiName": "run-a4-normalization",
+      "description": "Triggers the normalize-a4-docx.sh script to produce an A4-compliant document.",
+      "displayName": "Run A4 Normalization",
+      "operations": [
+        {
+          "objectTypeApiName": "A4NormalizationJob",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "completedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CompletedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "documentId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "DocumentId",
+          "required": false,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "inputFilePath": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "InputFilePath",
+          "required": true,
+          "typeClasses": []
+        },
+        "jobId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "JobId",
+          "required": true,
+          "typeClasses": []
+        },
+        "jobStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "JobStatus",
+          "required": true,
+          "typeClasses": []
+        },
+        "outputFilePath": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OutputFilePath",
+          "required": true,
+          "typeClasses": []
+        },
+        "startedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "StartedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.run-a4-normalization",
+      "status": "ACTIVE"
+    },
+    "submit-document-for-dispatch": {
+      "apiName": "submit-document-for-dispatch",
+      "description": "Initiates a postal dispatch for a normalized Yuubin document through the selected channel.",
+      "displayName": "Submit Document for Dispatch",
+      "operations": [
+        {
+          "objectTypeApiName": "YuubinDocument",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "documentId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "DocumentId",
+          "required": true,
+          "typeClasses": []
+        },
+        "documentType": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "DocumentType",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "isNormalized": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsNormalized",
+          "required": false,
+          "typeClasses": []
+        },
+        "pageCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "PageCount",
+          "required": true,
+          "typeClasses": []
+        },
+        "title": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Title",
+          "required": true,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.submit-document-for-dispatch",
+      "status": "ACTIVE"
+    },
+    "verify-actor-dns-resolution": {
+      "apiName": "verify-actor-dns-resolution",
+      "description": "Checks whether the actor's DNS records (yuubin.etzhayyim.com, y00b1nx9.etzhayyim.com) resolve correctly.",
+      "displayName": "Verify Actor DNS Resolution",
+      "operations": [
+        {
+          "objectTypeApiName": "YuubinActor",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "actorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ActorId",
+          "required": true,
+          "typeClasses": []
+        },
+        "actorName": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ActorName",
+          "required": true,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "dnsResolved": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "DnsResolved",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "isDeployed": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsDeployed",
+          "required": true,
+          "typeClasses": []
+        },
+        "lastHealthCheck": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "LastHealthCheck",
+          "required": false,
+          "typeClasses": []
+        },
+        "releaseId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ReleaseId",
+          "required": false,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.verify-actor-dns-resolution",
+      "status": "ACTIVE"
+    }
+  },
+  "actionTypesFullMetadata": {},
+  "interfaceTypes": {
+    "DomainGovernedArtifact": {
+      "allExtendsInterfaces": [],
+      "allLinks": {},
+      "allProperties": {
+        "egressPermitted": {
+          "apiName": "egressPermitted",
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
+          "displayName": "Egress Permitted",
+          "required": false,
+          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "typeClasses": []
+        },
+        "executionMode": {
+          "apiName": "executionMode",
+          "dataType": {
+            "type": "string"
+          },
+          "description": "Palantir OSDK governed execution mode.",
+          "displayName": "Execution Mode",
+          "required": false,
+          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "typeClasses": []
+        },
+        "governanceStatus": {
+          "apiName": "governanceStatus",
+          "dataType": {
+            "type": "string"
+          },
+          "description": "Fail-closed OSDK governance state.",
+          "displayName": "Governance Status",
+          "required": false,
+          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "apiName": "validationDigest",
+          "dataType": {
+            "type": "string"
+          },
+          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+          "displayName": "Validation Digest",
+          "required": false,
+          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "typeClasses": []
+        }
+      },
+      "allPropertiesV2": {},
+      "apiName": "DomainGovernedArtifact",
+      "description": "Common governed interface for cloud-itonami/app-itonami-yuubin under ADR-2608130100 and ADR-0093.",
+      "displayName": "DomainGovernedArtifact",
+      "extendsInterfaces": [],
+      "implementedByObjectTypes": [],
+      "links": {},
+      "properties": {
+        "egressPermitted": {
+          "apiName": "egressPermitted",
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
+          "displayName": "Egress Permitted",
+          "required": false,
+          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "typeClasses": []
+        },
+        "executionMode": {
+          "apiName": "executionMode",
+          "dataType": {
+            "type": "string"
+          },
+          "description": "Palantir OSDK governed execution mode.",
+          "displayName": "Execution Mode",
+          "required": false,
+          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "typeClasses": []
+        },
+        "governanceStatus": {
+          "apiName": "governanceStatus",
+          "dataType": {
+            "type": "string"
+          },
+          "description": "Fail-closed OSDK governance state.",
+          "displayName": "Governance Status",
+          "required": false,
+          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "apiName": "validationDigest",
+          "dataType": {
+            "type": "string"
+          },
+          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+          "displayName": "Validation Digest",
+          "required": false,
+          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "typeClasses": []
+        }
+      },
+      "propertiesV2": {},
+      "rid": "ri.interface.DomainGovernedArtifact"
+    }
+  },
+  "objectTypes": {
+    "A4NormalizationJob": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "normalizedDocument",
+          "cardinality": "ONE",
+          "displayName": "normalizedDocument",
+          "foreignKeyPropertyApiName": "documentId",
+          "linkTypeRid": "ri.YuubinDocument.document-normalized-by.A4NormalizationJob",
+          "objectTypeApiName": "YuubinDocument",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "A4NormalizationJob",
+        "datasources": [],
+        "description": "A job record tracking the A4 document normalization process using normalize-a4-docx.sh.",
+        "displayName": "A4 Normalization Job",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "jobId",
+        "properties": {
+          "completedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CompletedAt",
+            "rid": "ri.A4NormalizationJob.completedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.A4NormalizationJob.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "documentId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "DocumentId",
+            "rid": "ri.A4NormalizationJob.documentId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.A4NormalizationJob.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.A4NormalizationJob.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.A4NormalizationJob.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "inputFilePath": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "InputFilePath",
+            "rid": "ri.A4NormalizationJob.inputFilePath",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "jobId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "JobId",
+            "rid": "ri.A4NormalizationJob.jobId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "jobStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "JobStatus",
+            "rid": "ri.A4NormalizationJob.jobStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "outputFilePath": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OutputFilePath",
+            "rid": "ri.A4NormalizationJob.outputFilePath",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "startedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "StartedAt",
+            "rid": "ri.A4NormalizationJob.startedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.A4NormalizationJob.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.A4NormalizationJob.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.A4NormalizationJob",
+        "status": "ACTIVE",
+        "titleProperty": "jobId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "PostalDispatch": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "sourceDocument",
+          "cardinality": "ONE",
+          "displayName": "sourceDocument",
+          "foreignKeyPropertyApiName": "documentId",
+          "linkTypeRid": "ri.YuubinDocument.document-dispatched-as.PostalDispatch",
+          "objectTypeApiName": "YuubinDocument",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "targetEndpoints",
+          "cardinality": "MANY",
+          "displayName": "targetEndpoints",
+          "linkTypeRid": "ri.PostalDispatch.dispatch-targets-endpoint.XrpcEndpoint",
+          "objectTypeApiName": "XrpcEndpoint",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "PostalDispatch",
+        "datasources": [],
+        "description": "A single postal dispatch event tracking the submission of a document through Web Yuubin, e-content-proof, or Letter Pack.",
+        "displayName": "Postal Dispatch",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "dispatchId",
+        "properties": {
+          "channel": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Channel",
+            "rid": "ri.PostalDispatch.channel",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.PostalDispatch.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "dispatchId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "DispatchId",
+            "rid": "ri.PostalDispatch.dispatchId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "dispatchStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "DispatchStatus",
+            "rid": "ri.PostalDispatch.dispatchStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "dispatchedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "DispatchedAt",
+            "rid": "ri.PostalDispatch.dispatchedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "documentId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "DocumentId",
+            "rid": "ri.PostalDispatch.documentId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.PostalDispatch.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.PostalDispatch.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.PostalDispatch.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "retryCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "RetryCount",
+            "rid": "ri.PostalDispatch.retryCount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "trackingNumber": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "TrackingNumber",
+            "rid": "ri.PostalDispatch.trackingNumber",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.PostalDispatch.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.PostalDispatch.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.PostalDispatch",
+        "status": "ACTIVE",
+        "titleProperty": "dispatchId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "XrpcEndpoint": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "operatingActor",
+          "cardinality": "ONE",
+          "displayName": "operatingActor",
+          "foreignKeyPropertyApiName": "actorId",
+          "linkTypeRid": "ri.YuubinActor.actor-operates-endpoint.XrpcEndpoint",
+          "objectTypeApiName": "YuubinActor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "servingDispatches",
+          "cardinality": "ONE",
+          "displayName": "servingDispatches",
+          "foreignKeyPropertyApiName": "dispatchId",
+          "linkTypeRid": "ri.PostalDispatch.dispatch-targets-endpoint.XrpcEndpoint",
+          "objectTypeApiName": "PostalDispatch",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "XrpcEndpoint",
+        "datasources": [],
+        "description": "An XRPC endpoint definition used by the yuubin actor for postal service interactions.",
+        "displayName": "XRPC Endpoint",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "endpointId",
+        "properties": {
+          "actorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ActorId",
+            "rid": "ri.XrpcEndpoint.actorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.XrpcEndpoint.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "dispatchId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "DispatchId",
+            "rid": "ri.XrpcEndpoint.dispatchId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.XrpcEndpoint.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "endpointId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EndpointId",
+            "rid": "ri.XrpcEndpoint.endpointId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "endpointPath": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EndpointPath",
+            "rid": "ri.XrpcEndpoint.endpointPath",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.XrpcEndpoint.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.XrpcEndpoint.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "isReachable": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsReachable",
+            "rid": "ri.XrpcEndpoint.isReachable",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "nsid": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Nsid",
+            "rid": "ri.XrpcEndpoint.nsid",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "responseTimeMs": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "ResponseTimeMs",
+            "rid": "ri.XrpcEndpoint.responseTimeMs",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.XrpcEndpoint.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.XrpcEndpoint.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.XrpcEndpoint",
+        "status": "ACTIVE",
+        "titleProperty": "endpointId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "YuubinActor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "endpoints",
+          "cardinality": "MANY",
+          "displayName": "endpoints",
+          "linkTypeRid": "ri.YuubinActor.actor-operates-endpoint.XrpcEndpoint",
+          "objectTypeApiName": "XrpcEndpoint",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "containingRelease",
+          "cardinality": "ONE",
+          "displayName": "containingRelease",
+          "foreignKeyPropertyApiName": "releaseId",
+          "linkTypeRid": "ri.YuubinRelease.release-contains-actor.YuubinActor",
+          "objectTypeApiName": "YuubinRelease",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "YuubinActor",
+        "datasources": [],
+        "description": "The yuubin actor entity responsible for orchestrating document preparation and postal dispatch automation.",
+        "displayName": "Yuubin Actor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "actorId",
+        "properties": {
+          "actorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ActorId",
+            "rid": "ri.YuubinActor.actorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "actorName": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ActorName",
+            "rid": "ri.YuubinActor.actorName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.YuubinActor.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "dnsResolved": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "DnsResolved",
+            "rid": "ri.YuubinActor.dnsResolved",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.YuubinActor.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.YuubinActor.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.YuubinActor.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "isDeployed": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsDeployed",
+            "rid": "ri.YuubinActor.isDeployed",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "lastHealthCheck": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "LastHealthCheck",
+            "rid": "ri.YuubinActor.lastHealthCheck",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "releaseId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ReleaseId",
+            "rid": "ri.YuubinActor.releaseId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.YuubinActor.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.YuubinActor.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.YuubinActor",
+        "status": "ACTIVE",
+        "titleProperty": "actorId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "YuubinDocument": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "dispatches",
+          "cardinality": "MANY",
+          "displayName": "dispatches",
+          "linkTypeRid": "ri.YuubinDocument.document-dispatched-as.PostalDispatch",
+          "objectTypeApiName": "PostalDispatch",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "normalizationJobs",
+          "cardinality": "MANY",
+          "displayName": "normalizationJobs",
+          "linkTypeRid": "ri.YuubinDocument.document-normalized-by.A4NormalizationJob",
+          "objectTypeApiName": "A4NormalizationJob",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "YuubinDocument",
+        "datasources": [],
+        "description": "A judicial or administrative document (court filing, seizure order, content-proof letter) prepared for postal dispatch.",
+        "displayName": "Yuubin Document",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "documentId",
+        "properties": {
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.YuubinDocument.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "documentId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "DocumentId",
+            "rid": "ri.YuubinDocument.documentId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "documentType": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "DocumentType",
+            "rid": "ri.YuubinDocument.documentType",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.YuubinDocument.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.YuubinDocument.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.YuubinDocument.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "isNormalized": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsNormalized",
+            "rid": "ri.YuubinDocument.isNormalized",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "pageCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "PageCount",
+            "rid": "ri.YuubinDocument.pageCount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "title": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Title",
+            "rid": "ri.YuubinDocument.title",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.YuubinDocument.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.YuubinDocument.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.YuubinDocument",
+        "status": "ACTIVE",
+        "titleProperty": "documentId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "YuubinRelease": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "actors",
+          "cardinality": "MANY",
+          "displayName": "actors",
+          "linkTypeRid": "ri.YuubinRelease.release-contains-actor.YuubinActor",
+          "objectTypeApiName": "YuubinActor",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "YuubinRelease",
+        "datasources": [],
+        "description": "A versioned release of the yuubin actor containing build artifacts and deployment metadata.",
+        "displayName": "Yuubin Release",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "releaseId",
+        "properties": {
+          "buildDurationSeconds": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "BuildDurationSeconds",
+            "rid": "ri.YuubinRelease.buildDurationSeconds",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.YuubinRelease.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.YuubinRelease.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.YuubinRelease.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.YuubinRelease.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "isBuildable": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsBuildable",
+            "rid": "ri.YuubinRelease.isBuildable",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "releaseId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ReleaseId",
+            "rid": "ri.YuubinRelease.releaseId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "releasedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "ReleasedAt",
+            "rid": "ri.YuubinRelease.releasedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.YuubinRelease.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.YuubinRelease.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "version": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Version",
+            "rid": "ri.YuubinRelease.version",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.YuubinRelease",
+        "status": "ACTIVE",
+        "titleProperty": "releaseId"
+      },
+      "sharedPropertyTypeMapping": {}
+    }
+  },
+  "ontology": {
+    "apiName": "cloudItonamiAppItonamiYuubin",
+    "description": "Ontology for the yuubin actor that automates judicial and administrative document posting via Japan Post Web Yuubin, e-content-proof, and Letter Pack services.",
+    "displayName": "Yuubin Web Postal Posting Ontology",
+    "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-yuubin-v1"
+  },
+  "queryTypes": {},
+  "sharedPropertyTypes": {
+    "egressPermitted": {
+      "apiName": "egressPermitted",
+      "dataType": {
+        "type": "boolean"
+      },
+      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
+      "displayName": "Egress Permitted",
+      "rid": "ri.spt.egressPermitted",
+      "typeClasses": []
+    },
+    "executionMode": {
+      "apiName": "executionMode",
+      "dataType": {
+        "type": "string"
+      },
+      "description": "Palantir OSDK governed execution mode.",
+      "displayName": "Execution Mode",
+      "rid": "ri.spt.executionMode",
+      "typeClasses": []
+    },
+    "governanceStatus": {
+      "apiName": "governanceStatus",
+      "dataType": {
+        "type": "string"
+      },
+      "description": "Fail-closed OSDK governance state.",
+      "displayName": "Governance Status",
+      "rid": "ri.spt.governanceStatus",
+      "typeClasses": []
+    },
+    "validationDigest": {
+      "apiName": "validationDigest",
+      "dataType": {
+        "type": "string"
+      },
+      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+      "displayName": "Validation Digest",
+      "rid": "ri.spt.validationDigest",
+      "typeClasses": []
+    }
+  },
+  "valueTypes": {}
+}

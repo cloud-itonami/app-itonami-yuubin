@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-yuubin-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiYuubin",
+  "ontologySha256": "8b89a1bcda276522a0d8f2458b0bb0c73efbb1f924f53bd3a0f0abaa3e597a14",
+  "ontologyMetadataSha256": "e1e7523280e292c6dcfacdeeff5c27efe499859a3942203e3c11265288b926d9",
+  "sdkTreeSha256": "78e0b613410549acab536b20dc0c5ae4e2da9fba26ab688e45a27cb4dbc876ac",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "dabb509b6004f7d505e23d9a18993457f772c4e45ddbd0f7cc65a098f18b4219"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "efc47e943d154fedcc3cfb1d51ee6ae92883088874cf90d93a2b0c95f26e4c00"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "5ba37b5e61e6fcc099107be36926b6b803422c2a0e1fb236d2d7279c66810168"
+    },
+    {
+      "path": "sdk/ontology/actions/markReleaseBuildable.ts",
+      "sha256": "e671535869d31e9a6bcb85441151a182d70834175f94c67eef9ed41e91baad00"
+    },
+    {
+      "path": "sdk/ontology/actions/retryFailedDispatch.ts",
+      "sha256": "e7dd40693f42dd650183b0a344b2e1db0d40b8eddaa6892e68ad69021749a5e3"
+    },
+    {
+      "path": "sdk/ontology/actions/runA4Normalization.ts",
+      "sha256": "9f741b226d6e190bbd5e7ee1b91c147ebdf134a6a71156b541a8a3a67b41654f"
+    },
+    {
+      "path": "sdk/ontology/actions/submitDocumentForDispatch.ts",
+      "sha256": "1dbcca62ad436c99590b294520d03133e38a7be9ca2232fc0fc412a0cf6d01e3"
+    },
+    {
+      "path": "sdk/ontology/actions/verifyActorDnsResolution.ts",
+      "sha256": "6effcb8b13bd5f0e0d5cda103334a902591b918ec9363729e2bc339ff73bc3c1"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "fdc12170e4723f4ef63dfea37d9b21ab7f7d8ecef1ee73c82bf387cf8ff25b81"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "24ac49ae3a4a20b6b60473e3a19e777b8450426d6abbaa1f68b906269ddd3bdb"
+    },
+    {
+      "path": "sdk/ontology/objects/A4NormalizationJob.ts",
+      "sha256": "9675ac26c1908ad6f4b44db70df349da65dee70aefe6925cc22aeeec67405a92"
+    },
+    {
+      "path": "sdk/ontology/objects/PostalDispatch.ts",
+      "sha256": "5b63ed9f62b2ba90b3f341ea417ff06100ec5484df836d1da2d5c398db09d75a"
+    },
+    {
+      "path": "sdk/ontology/objects/XrpcEndpoint.ts",
+      "sha256": "87308999ff698182e72af029bd212b7a78d8b4e0ef0aa896bcb08a499d31b267"
+    },
+    {
+      "path": "sdk/ontology/objects/YuubinActor.ts",
+      "sha256": "3ad982759b43d554fe8f25ebe837937f54419550b5ee32efdae273ab5c656c86"
+    },
+    {
+      "path": "sdk/ontology/objects/YuubinDocument.ts",
+      "sha256": "4acf31294e76de02c6047a52f36a38b545d36eb192045fb4f05b3e29f09c7c5c"
+    },
+    {
+      "path": "sdk/ontology/objects/YuubinRelease.ts",
+      "sha256": "83bdf35e4719030ba9e986de50e5ba17a23e43469ffb53e92c5281708261de78"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
