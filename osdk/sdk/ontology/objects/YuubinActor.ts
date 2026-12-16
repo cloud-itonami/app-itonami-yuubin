@@ -18,37 +18,40 @@ import type {
 
 export namespace YuubinActor {
   export type PropertyKeys =
-    | 'actorId'
-    | 'actorName'
+    | 'actorDid'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'dnsResolved'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isDeployed'
-    | 'lastHealthCheck'
-    | 'releaseId'
+    | 'handlerPath'
+    | 'isActive'
+    | 'ontologyVerificationState'
+    | 'registrationDate'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
     readonly containingRelease: $SingleLinkAccessor<YuubinRelease>;
-    readonly endpoints: XrpcEndpoint.ObjectSet;
+    readonly servingEndpoint: $SingleLinkAccessor<XrpcEndpoint>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ActorId'
+     *   display name: 'ActorDid'
      */
-    readonly actorId: $PropType['string'];
+    readonly actorDid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ActorName'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly actorName: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -70,6 +73,12 @@ export namespace YuubinActor {
     /**
      *   property status: active
      *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -82,21 +91,33 @@ export namespace YuubinActor {
     /**
      *   property status: active
      *
-     *   display name: 'IsDeployed'
+     *   display name: 'HandlerPath'
      */
-    readonly isDeployed: $PropType['boolean'] | undefined;
+    readonly handlerPath: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastHealthCheck'
+     *   display name: 'IsActive'
      */
-    readonly lastHealthCheck: $PropType['timestamp'] | undefined;
+    readonly isActive: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ReleaseId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly releaseId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RegistrationDate'
+     */
+    readonly registrationDate: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,16 +151,16 @@ export interface YuubinActor extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'YuubinActor';
-  primaryKeyApiName: 'actorId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: YuubinActor.ObjectSet;
     props: YuubinActor.Props;
     linksType: YuubinActor.Links;
     strictProps: YuubinActor.StrictProps;
-    requiredProps: 'actorId';
+    requiredProps: 'entityId';
     apiName: 'YuubinActor';
-    description: 'The yuubin actor entity responsible for orchestrating document preparation and postal dispatch automation.';
+    description: 'The yuubin actor identity registered on the AT Protocol network, responsible for automated document posting and XRPC handler routing.';
     displayName: 'Yuubin Actor';
     icon: {
       type: 'blueprint';
@@ -148,31 +169,31 @@ export interface YuubinActor extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       containingRelease: $ObjectMetadata.Link<YuubinRelease, false>;
-      endpoints: $ObjectMetadata.Link<XrpcEndpoint, true>;
+      servingEndpoint: $ObjectMetadata.Link<XrpcEndpoint, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'actorId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ActorId'
+       *   display name: 'ActorDid'
        */
-      actorId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      actorDid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ActorName'
+       *   display name: 'CanonicalTargetId'
        */
-      actorName: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -194,6 +215,12 @@ export interface YuubinActor extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -206,21 +233,33 @@ export interface YuubinActor extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsDeployed'
+       *   display name: 'HandlerPath'
        */
-      isDeployed: $PropertyDef<'boolean', 'nullable', 'single'>;
+      handlerPath: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastHealthCheck'
+       *   display name: 'IsActive'
        */
-      lastHealthCheck: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReleaseId'
+       *   display name: 'OntologyVerificationState'
        */
-      releaseId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RegistrationDate'
+       */
+      registrationDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -236,7 +275,7 @@ export interface YuubinActor extends $ObjectTypeDefinition {
     };
     rid: 'ri.YuubinActor';
     status: 'ACTIVE';
-    titleProperty: 'actorId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -246,7 +285,7 @@ export const YuubinActor = {
   type: 'object',
   apiName: 'YuubinActor',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'actorId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.YuubinActor',

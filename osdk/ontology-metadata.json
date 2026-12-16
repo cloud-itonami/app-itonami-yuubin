@@ -2,7 +2,7 @@
   "actionTypes": {
     "mark-release-buildable": {
       "apiName": "mark-release-buildable",
-      "description": "Updates the buildable flag after verifying that workspace dependencies resolve correctly.",
+      "description": "Marks a release artifact as buildable after successful CI validation, recording the bundle size and CI run identifier.",
       "displayName": "Mark Release Buildable",
       "operations": [
         {
@@ -11,12 +11,30 @@
         }
       ],
       "parameters": {
-        "buildDurationSeconds": {
+        "bundleSizeBytes": {
           "dataType": {
             "type": "integer"
           },
           "description": "",
-          "displayName": "BuildDurationSeconds",
+          "displayName": "BundleSizeBytes",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "ciRunId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CiRunId",
           "required": false,
           "typeClasses": []
         },
@@ -35,6 +53,15 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -109,12 +136,21 @@
           "required": true,
           "typeClasses": []
         },
-        "releaseId": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ReleaseId",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "releaseVersion": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ReleaseVersion",
           "required": true,
           "typeClasses": []
         },
@@ -124,7 +160,16 @@
           },
           "description": "",
           "displayName": "ReleasedAt",
-          "required": true,
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -144,15 +189,6 @@
           "displayName": "ValidationDigest",
           "required": true,
           "typeClasses": []
-        },
-        "version": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "Version",
-          "required": true,
-          "typeClasses": []
         }
       },
       "rid": "ri.action.mark-release-buildable",
@@ -160,7 +196,7 @@
     },
     "retry-failed-dispatch": {
       "apiName": "retry-failed-dispatch",
-      "description": "Re-attempts a failed postal dispatch with incremented retry count.",
+      "description": "Re-attempts a failed postal dispatch by re-validating the tracking number, recipient address, and endpoint reachability before resubmission.",
       "displayName": "Retry Failed Dispatch",
       "operations": [
         {
@@ -169,13 +205,13 @@
         }
       ],
       "parameters": {
-        "channel": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "Channel",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -187,21 +223,21 @@
           "required": true,
           "typeClasses": []
         },
-        "dispatchId": {
+        "dispatchAttemptCount": {
           "dataType": {
-            "type": "string"
+            "type": "integer"
           },
           "description": "",
-          "displayName": "DispatchId",
-          "required": true,
+          "displayName": "DispatchAttemptCount",
+          "required": false,
           "typeClasses": []
         },
-        "dispatchStatus": {
+        "dispatchChannel": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "DispatchStatus",
+          "displayName": "DispatchChannel",
           "required": true,
           "typeClasses": []
         },
@@ -214,21 +250,21 @@
           "required": false,
           "typeClasses": []
         },
-        "documentId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "DocumentId",
-          "required": false,
-          "typeClasses": []
-        },
         "egressPermitted": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -294,12 +330,39 @@
             }
           }
         },
-        "retryCount": {
+        "isDelivered": {
           "dataType": {
-            "type": "integer"
+            "type": "boolean"
           },
           "description": "",
-          "displayName": "RetryCount",
+          "displayName": "IsDelivered",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "recipientAddress": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RecipientAddress",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -336,7 +399,7 @@
     },
     "run-a4-normalization": {
       "apiName": "run-a4-normalization",
-      "description": "Triggers the normalize-a4-docx.sh script to produce an A4-compliant document.",
+      "description": "Executes the A4 paper format normalization pipeline using WeasyPrint or local scripts, producing a print-ready PDF output.",
       "displayName": "Run A4 Normalization",
       "operations": [
         {
@@ -345,6 +408,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "completedAt": {
           "dataType": {
             "type": "timestamp"
@@ -363,21 +435,21 @@
           "required": true,
           "typeClasses": []
         },
-        "documentId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "DocumentId",
-          "required": false,
-          "typeClasses": []
-        },
         "egressPermitted": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -443,40 +515,58 @@
             }
           }
         },
-        "inputFilePath": {
+        "inputDigest": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "InputFilePath",
+          "displayName": "InputDigest",
           "required": true,
           "typeClasses": []
         },
-        "jobId": {
+        "isCompleted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsCompleted",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "JobId",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "outputDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OutputDigest",
           "required": true,
           "typeClasses": []
         },
-        "jobStatus": {
+        "renderEngine": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "JobStatus",
+          "displayName": "RenderEngine",
           "required": true,
           "typeClasses": []
         },
-        "outputFilePath": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "OutputFilePath",
-          "required": true,
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "startedAt": {
@@ -512,7 +602,7 @@
     },
     "submit-document-for-dispatch": {
       "apiName": "submit-document-for-dispatch",
-      "description": "Initiates a postal dispatch for a normalized Yuubin document through the selected channel.",
+      "description": "Transitions a document from pending state to normalized state, triggering A4 normalization and preparing it for postal dispatch through Web Yuubin.",
       "displayName": "Submit Document for Dispatch",
       "operations": [
         {
@@ -521,6 +611,24 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "contentDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ContentDigest",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -530,13 +638,13 @@
           "required": true,
           "typeClasses": []
         },
-        "documentId": {
+        "dispatchStatus": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "DocumentId",
-          "required": true,
+          "displayName": "DispatchStatus",
+          "required": false,
           "typeClasses": []
         },
         "documentType": {
@@ -554,6 +662,15 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -619,12 +736,12 @@
             }
           }
         },
-        "isNormalized": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "boolean"
+            "type": "string"
           },
           "description": "",
-          "displayName": "IsNormalized",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
@@ -637,12 +754,21 @@
           "required": true,
           "typeClasses": []
         },
-        "title": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "Title",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "sourceFilePath": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SourceFilePath",
           "required": true,
           "typeClasses": []
         },
@@ -670,7 +796,7 @@
     },
     "verify-actor-dns-resolution": {
       "apiName": "verify-actor-dns-resolution",
-      "description": "Checks whether the actor's DNS records (yuubin.etzhayyim.com, y00b1nx9.etzhayyim.com) resolve correctly.",
+      "description": "Checks whether the actor's DID and associated domain names (yuubin.etzhayyim.com, y00b1nx9.etzhayyim.com) resolve correctly across multiple DNS resolvers.",
       "displayName": "Verify Actor DNS Resolution",
       "operations": [
         {
@@ -679,22 +805,22 @@
         }
       ],
       "parameters": {
-        "actorId": {
+        "actorDid": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ActorId",
+          "displayName": "ActorDid",
           "required": true,
           "typeClasses": []
         },
-        "actorName": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ActorName",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -724,6 +850,15 @@
           "required": true,
           "typeClasses": []
         },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
+          "required": true,
+          "typeClasses": []
+        },
         "executionMode": {
           "dataType": {
             "type": "string"
@@ -786,30 +921,48 @@
             }
           }
         },
-        "isDeployed": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsDeployed",
-          "required": true,
-          "typeClasses": []
-        },
-        "lastHealthCheck": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "LastHealthCheck",
-          "required": false,
-          "typeClasses": []
-        },
-        "releaseId": {
+        "handlerPath": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ReleaseId",
+          "displayName": "HandlerPath",
+          "required": true,
+          "typeClasses": []
+        },
+        "isActive": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsActive",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "registrationDate": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "RegistrationDate",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -838,117 +991,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-yuubin under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "A4NormalizationJob": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -957,11 +1102,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "normalizedDocument",
+          "apiName": "sourceDocument",
           "cardinality": "ONE",
-          "displayName": "normalizedDocument",
-          "foreignKeyPropertyApiName": "documentId",
-          "linkTypeRid": "ri.YuubinDocument.document-normalized-by.A4NormalizationJob",
+          "displayName": "sourceDocument",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.YuubinDocument.document-has-normalization-job.A4NormalizationJob",
           "objectTypeApiName": "YuubinDocument",
           "status": "ACTIVE"
         }
@@ -970,7 +1115,7 @@
         "aliases": [],
         "apiName": "A4NormalizationJob",
         "datasources": [],
-        "description": "A job record tracking the A4 document normalization process using normalize-a4-docx.sh.",
+        "description": "A processing job that normalizes a source document to A4 paper format using WeasyPrint or local scripts before dispatch.",
         "displayName": "A4 Normalization Job",
         "icon": {
           "color": "#2D72D2",
@@ -978,8 +1123,20 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "jobId",
+        "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.A4NormalizationJob.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "completedAt": {
             "dataType": {
               "type": "timestamp"
@@ -1004,24 +1161,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "documentId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "DocumentId",
-            "rid": "ri.A4NormalizationJob.documentId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "egressPermitted": {
             "dataType": {
               "type": "boolean"
             },
             "displayName": "EgressPermitted",
             "rid": "ri.A4NormalizationJob.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.A4NormalizationJob.entityId",
             "status": {
               "type": "active"
             },
@@ -1052,48 +1209,72 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "inputFilePath": {
+          "inputDigest": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "InputFilePath",
-            "rid": "ri.A4NormalizationJob.inputFilePath",
+            "displayName": "InputDigest",
+            "rid": "ri.A4NormalizationJob.inputDigest",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "jobId": {
+          "isCompleted": {
             "dataType": {
-              "type": "string"
+              "type": "boolean"
             },
-            "displayName": "JobId",
-            "rid": "ri.A4NormalizationJob.jobId",
+            "displayName": "IsCompleted",
+            "rid": "ri.A4NormalizationJob.isCompleted",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "jobStatus": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "JobStatus",
-            "rid": "ri.A4NormalizationJob.jobStatus",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.A4NormalizationJob.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "outputFilePath": {
+          "outputDigest": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "OutputFilePath",
-            "rid": "ri.A4NormalizationJob.outputFilePath",
+            "displayName": "OutputDigest",
+            "rid": "ri.A4NormalizationJob.outputDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "renderEngine": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RenderEngine",
+            "rid": "ri.A4NormalizationJob.renderEngine",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.A4NormalizationJob.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1139,14 +1320,14 @@
         },
         "rid": "ri.A4NormalizationJob",
         "status": "ACTIVE",
-        "titleProperty": "jobId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "PostalDispatch": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1155,19 +1336,19 @@
       },
       "linkTypes": [
         {
-          "apiName": "sourceDocument",
+          "apiName": "dispatchedDocument",
           "cardinality": "ONE",
-          "displayName": "sourceDocument",
-          "foreignKeyPropertyApiName": "documentId",
-          "linkTypeRid": "ri.YuubinDocument.document-dispatched-as.PostalDispatch",
+          "displayName": "dispatchedDocument",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.YuubinDocument.document-dispatched-via.PostalDispatch",
           "objectTypeApiName": "YuubinDocument",
           "status": "ACTIVE"
         },
         {
-          "apiName": "targetEndpoints",
+          "apiName": "routedEndpoints",
           "cardinality": "MANY",
-          "displayName": "targetEndpoints",
-          "linkTypeRid": "ri.PostalDispatch.dispatch-targets-endpoint.XrpcEndpoint",
+          "displayName": "routedEndpoints",
+          "linkTypeRid": "ri.PostalDispatch.dispatch-routed-through-endpoint.XrpcEndpoint",
           "objectTypeApiName": "XrpcEndpoint",
           "status": "ACTIVE"
         }
@@ -1176,22 +1357,22 @@
         "aliases": [],
         "apiName": "PostalDispatch",
         "datasources": [],
-        "description": "A single postal dispatch event tracking the submission of a document through Web Yuubin, e-content-proof, or Letter Pack.",
-        "displayName": "Postal Dispatch",
+        "description": "A record tracking the dispatch of a normalized document through Japan Post Web Yuubin or e-content-proof channels.",
+        "displayName": "Postal Dispatch Record",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "dispatchId",
+        "primaryKey": "entityId",
         "properties": {
-          "channel": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "Channel",
-            "rid": "ri.PostalDispatch.channel",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.PostalDispatch.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1210,24 +1391,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "dispatchId": {
+          "dispatchAttemptCount": {
             "dataType": {
-              "type": "string"
+              "type": "integer"
             },
-            "displayName": "DispatchId",
-            "rid": "ri.PostalDispatch.dispatchId",
+            "displayName": "DispatchAttemptCount",
+            "rid": "ri.PostalDispatch.dispatchAttemptCount",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "dispatchStatus": {
+          "dispatchChannel": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "DispatchStatus",
-            "rid": "ri.PostalDispatch.dispatchStatus",
+            "displayName": "DispatchChannel",
+            "rid": "ri.PostalDispatch.dispatchChannel",
             "status": {
               "type": "active"
             },
@@ -1246,24 +1427,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "documentId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "DocumentId",
-            "rid": "ri.PostalDispatch.documentId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "egressPermitted": {
             "dataType": {
               "type": "boolean"
             },
             "displayName": "EgressPermitted",
             "rid": "ri.PostalDispatch.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.PostalDispatch.entityId",
             "status": {
               "type": "active"
             },
@@ -1294,12 +1475,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "retryCount": {
+          "isDelivered": {
             "dataType": {
-              "type": "integer"
+              "type": "boolean"
             },
-            "displayName": "RetryCount",
-            "rid": "ri.PostalDispatch.retryCount",
+            "displayName": "IsDelivered",
+            "rid": "ri.PostalDispatch.isDelivered",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.PostalDispatch.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "recipientAddress": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RecipientAddress",
+            "rid": "ri.PostalDispatch.recipientAddress",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.PostalDispatch.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1345,14 +1562,14 @@
         },
         "rid": "ri.PostalDispatch",
         "status": "ACTIVE",
-        "titleProperty": "dispatchId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "XrpcEndpoint": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1361,21 +1578,20 @@
       },
       "linkTypes": [
         {
-          "apiName": "operatingActor",
+          "apiName": "routingEndpoint",
           "cardinality": "ONE",
-          "displayName": "operatingActor",
-          "foreignKeyPropertyApiName": "actorId",
-          "linkTypeRid": "ri.YuubinActor.actor-operates-endpoint.XrpcEndpoint",
-          "objectTypeApiName": "YuubinActor",
+          "displayName": "routingEndpoint",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.PostalDispatch.dispatch-routed-through-endpoint.XrpcEndpoint",
+          "objectTypeApiName": "PostalDispatch",
           "status": "ACTIVE"
         },
         {
-          "apiName": "servingDispatches",
-          "cardinality": "ONE",
-          "displayName": "servingDispatches",
-          "foreignKeyPropertyApiName": "dispatchId",
-          "linkTypeRid": "ri.PostalDispatch.dispatch-targets-endpoint.XrpcEndpoint",
-          "objectTypeApiName": "PostalDispatch",
+          "apiName": "servedActors",
+          "cardinality": "MANY",
+          "displayName": "servedActors",
+          "linkTypeRid": "ri.XrpcEndpoint.endpoint-serves-actor.YuubinActor",
+          "objectTypeApiName": "YuubinActor",
           "status": "ACTIVE"
         }
       ],
@@ -1383,7 +1599,7 @@
         "aliases": [],
         "apiName": "XrpcEndpoint",
         "datasources": [],
-        "description": "An XRPC endpoint definition used by the yuubin actor for postal service interactions.",
+        "description": "An XRPC (AT Protocol) endpoint used by the yuubin actor for document submission, status polling, and actor identity resolution.",
         "displayName": "XRPC Endpoint",
         "icon": {
           "color": "#2D72D2",
@@ -1391,14 +1607,14 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "endpointId",
+        "primaryKey": "entityId",
         "properties": {
-          "actorId": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ActorId",
-            "rid": "ri.XrpcEndpoint.actorId",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.XrpcEndpoint.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1417,18 +1633,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "dispatchId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "DispatchId",
-            "rid": "ri.XrpcEndpoint.dispatchId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "egressPermitted": {
             "dataType": {
               "type": "boolean"
@@ -1441,24 +1645,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "endpointId": {
+          "endpointUrl": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "EndpointId",
-            "rid": "ri.XrpcEndpoint.endpointId",
+            "displayName": "EndpointUrl",
+            "rid": "ri.XrpcEndpoint.endpointUrl",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "endpointPath": {
+          "entityId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "EndpointPath",
-            "rid": "ri.XrpcEndpoint.endpointPath",
+            "displayName": "EntityId",
+            "rid": "ri.XrpcEndpoint.entityId",
             "status": {
               "type": "active"
             },
@@ -1501,6 +1705,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "lastHealthCheck": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "LastHealthCheck",
+            "rid": "ri.XrpcEndpoint.lastHealthCheck",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "nsid": {
             "dataType": {
               "type": "string"
@@ -1513,12 +1729,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "responseTimeMs": {
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.XrpcEndpoint.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.XrpcEndpoint.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "responseLatencyMs": {
             "dataType": {
               "type": "double"
             },
-            "displayName": "ResponseTimeMs",
-            "rid": "ri.XrpcEndpoint.responseTimeMs",
+            "displayName": "ResponseLatencyMs",
+            "rid": "ri.XrpcEndpoint.responseLatencyMs",
             "status": {
               "type": "active"
             },
@@ -1552,14 +1792,14 @@
         },
         "rid": "ri.XrpcEndpoint",
         "status": "ACTIVE",
-        "titleProperty": "endpointId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "YuubinActor": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1568,10 +1808,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "endpoints",
-          "cardinality": "MANY",
-          "displayName": "endpoints",
-          "linkTypeRid": "ri.YuubinActor.actor-operates-endpoint.XrpcEndpoint",
+          "apiName": "servingEndpoint",
+          "cardinality": "ONE",
+          "displayName": "servingEndpoint",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.XrpcEndpoint.endpoint-serves-actor.YuubinActor",
           "objectTypeApiName": "XrpcEndpoint",
           "status": "ACTIVE"
         },
@@ -1579,7 +1820,7 @@
           "apiName": "containingRelease",
           "cardinality": "ONE",
           "displayName": "containingRelease",
-          "foreignKeyPropertyApiName": "releaseId",
+          "foreignKeyPropertyApiName": "entityId",
           "linkTypeRid": "ri.YuubinRelease.release-contains-actor.YuubinActor",
           "objectTypeApiName": "YuubinRelease",
           "status": "ACTIVE"
@@ -1589,7 +1830,7 @@
         "aliases": [],
         "apiName": "YuubinActor",
         "datasources": [],
-        "description": "The yuubin actor entity responsible for orchestrating document preparation and postal dispatch automation.",
+        "description": "The yuubin actor identity registered on the AT Protocol network, responsible for automated document posting and XRPC handler routing.",
         "displayName": "Yuubin Actor",
         "icon": {
           "color": "#2D72D2",
@@ -1597,26 +1838,26 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "actorId",
+        "primaryKey": "entityId",
         "properties": {
-          "actorId": {
+          "actorDid": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ActorId",
-            "rid": "ri.YuubinActor.actorId",
+            "displayName": "ActorDid",
+            "rid": "ri.YuubinActor.actorDid",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "actorName": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ActorName",
-            "rid": "ri.YuubinActor.actorName",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.YuubinActor.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1659,6 +1900,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.YuubinActor.entityId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "executionMode": {
             "dataType": {
               "type": "string"
@@ -1683,36 +1936,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isDeployed": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "IsDeployed",
-            "rid": "ri.YuubinActor.isDeployed",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "lastHealthCheck": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "LastHealthCheck",
-            "rid": "ri.YuubinActor.lastHealthCheck",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "releaseId": {
+          "handlerPath": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ReleaseId",
-            "rid": "ri.YuubinActor.releaseId",
+            "displayName": "HandlerPath",
+            "rid": "ri.YuubinActor.handlerPath",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "isActive": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsActive",
+            "rid": "ri.YuubinActor.isActive",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.YuubinActor.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "registrationDate": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "RegistrationDate",
+            "rid": "ri.YuubinActor.registrationDate",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.YuubinActor.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1746,14 +2023,14 @@
         },
         "rid": "ri.YuubinActor",
         "status": "ACTIVE",
-        "titleProperty": "actorId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "YuubinDocument": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1762,19 +2039,37 @@
       },
       "linkTypes": [
         {
-          "apiName": "dispatches",
+          "apiName": "normalizationJobs",
           "cardinality": "MANY",
-          "displayName": "dispatches",
-          "linkTypeRid": "ri.YuubinDocument.document-dispatched-as.PostalDispatch",
+          "displayName": "normalizationJobs",
+          "linkTypeRid": "ri.YuubinDocument.document-has-normalization-job.A4NormalizationJob",
+          "objectTypeApiName": "A4NormalizationJob",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "dispatchRecords",
+          "cardinality": "MANY",
+          "displayName": "dispatchRecords",
+          "linkTypeRid": "ri.YuubinDocument.document-dispatched-via.PostalDispatch",
           "objectTypeApiName": "PostalDispatch",
           "status": "ACTIVE"
         },
         {
-          "apiName": "normalizationJobs",
-          "cardinality": "MANY",
-          "displayName": "normalizationJobs",
-          "linkTypeRid": "ri.YuubinDocument.document-normalized-by.A4NormalizationJob",
-          "objectTypeApiName": "A4NormalizationJob",
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.yuubin-web-postal-dispatch-to-repository-anchor.YuubinDocument",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.yuubin-web-postal-dispatch-to-canonical-parent.YuubinDocument",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1782,7 +2077,7 @@
         "aliases": [],
         "apiName": "YuubinDocument",
         "datasources": [],
-        "description": "A judicial or administrative document (court filing, seizure order, content-proof letter) prepared for postal dispatch.",
+        "description": "A judicial or administrative document (court filing, attachment order petition, registered mail) prepared for postal dispatch through Web Yuubin.",
         "displayName": "Yuubin Document",
         "icon": {
           "color": "#2D72D2",
@@ -1790,8 +2085,32 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "documentId",
+        "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.YuubinDocument.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "contentDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ContentDigest",
+            "rid": "ri.YuubinDocument.contentDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1804,12 +2123,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "documentId": {
+          "dispatchStatus": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "DocumentId",
-            "rid": "ri.YuubinDocument.documentId",
+            "displayName": "DispatchStatus",
+            "rid": "ri.YuubinDocument.dispatchStatus",
             "status": {
               "type": "active"
             },
@@ -1840,6 +2159,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.YuubinDocument.entityId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "executionMode": {
             "dataType": {
               "type": "string"
@@ -1864,12 +2195,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isNormalized": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "IsNormalized",
-            "rid": "ri.YuubinDocument.isNormalized",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.YuubinDocument.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1888,12 +2219,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "title": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "Title",
-            "rid": "ri.YuubinDocument.title",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.YuubinDocument.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sourceFilePath": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SourceFilePath",
+            "rid": "ri.YuubinDocument.sourceFilePath",
             "status": {
               "type": "active"
             },
@@ -1927,14 +2270,14 @@
         },
         "rid": "ri.YuubinDocument",
         "status": "ACTIVE",
-        "titleProperty": "documentId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "YuubinRelease": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1943,9 +2286,9 @@
       },
       "linkTypes": [
         {
-          "apiName": "actors",
+          "apiName": "containedActors",
           "cardinality": "MANY",
-          "displayName": "actors",
+          "displayName": "containedActors",
           "linkTypeRid": "ri.YuubinRelease.release-contains-actor.YuubinActor",
           "objectTypeApiName": "YuubinActor",
           "status": "ACTIVE"
@@ -1955,7 +2298,7 @@
         "aliases": [],
         "apiName": "YuubinRelease",
         "datasources": [],
-        "description": "A versioned release of the yuubin actor containing build artifacts and deployment metadata.",
+        "description": "A versioned release artifact of the yuubin actor bundle, tracked for buildability, deployment readiness, and CI validation.",
         "displayName": "Yuubin Release",
         "icon": {
           "color": "#2D72D2",
@@ -1963,14 +2306,38 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "releaseId",
+        "primaryKey": "entityId",
         "properties": {
-          "buildDurationSeconds": {
+          "bundleSizeBytes": {
             "dataType": {
               "type": "integer"
             },
-            "displayName": "BuildDurationSeconds",
-            "rid": "ri.YuubinRelease.buildDurationSeconds",
+            "displayName": "BundleSizeBytes",
+            "rid": "ri.YuubinRelease.bundleSizeBytes",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.YuubinRelease.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ciRunId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CiRunId",
+            "rid": "ri.YuubinRelease.ciRunId",
             "status": {
               "type": "active"
             },
@@ -1995,6 +2362,18 @@
             },
             "displayName": "EgressPermitted",
             "rid": "ri.YuubinRelease.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.YuubinRelease.entityId",
             "status": {
               "type": "active"
             },
@@ -2037,12 +2416,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "releaseId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ReleaseId",
-            "rid": "ri.YuubinRelease.releaseId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.YuubinRelease.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "releaseVersion": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ReleaseVersion",
+            "rid": "ri.YuubinRelease.releaseVersion",
             "status": {
               "type": "active"
             },
@@ -2055,6 +2446,18 @@
             },
             "displayName": "ReleasedAt",
             "rid": "ri.YuubinRelease.releasedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.YuubinRelease.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2084,13 +2487,70 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
-          },
-          "version": {
+          }
+        },
+        "rid": "ri.YuubinRelease",
+        "status": "ACTIVE",
+        "titleProperty": "entityId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "yuubinWebPostalDispatchGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "yuubinWebPostalDispatchGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.yuubin-web-postal-dispatch-to-repository-anchor.YuubinDocument",
+          "objectTypeApiName": "YuubinDocument",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "Version",
-            "rid": "ri.YuubinRelease.version",
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
             "status": {
               "type": "active"
             },
@@ -2098,59 +2558,112 @@
             "visibility": "NORMAL"
           }
         },
-        "rid": "ri.YuubinRelease",
+        "rid": "ri.gov.RepositoryAnchor",
         "status": "ACTIVE",
-        "titleProperty": "releaseId"
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "yuubinWebPostalDispatchDomainItems",
+          "cardinality": "MANY",
+          "displayName": "yuubinWebPostalDispatchDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.yuubin-web-postal-dispatch-to-canonical-parent.YuubinDocument",
+          "objectTypeApiName": "YuubinDocument",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
       },
       "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiYuubin",
-    "description": "Ontology for the yuubin actor that automates judicial and administrative document posting via Japan Post Web Yuubin, e-content-proof, and Letter Pack services.",
-    "displayName": "Yuubin Web Postal Posting Ontology",
+    "description": "Governed ontology for the yuubin actor that automates judicial and administrative document dispatch via Japan Post Web Yuubin, covering document lifecycle, A4 normalization, XRPC endpoint health, acto",
+    "displayName": "Yuubin Web Postal Dispatch Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-yuubin-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

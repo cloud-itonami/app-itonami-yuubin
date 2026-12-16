@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,51 +34,92 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-yuubin under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
@@ -84,69 +128,24 @@ export const objYuubinDocument = defineObject({
   apiName: "YuubinDocument",
   displayName: "Yuubin Document",
   pluralDisplayName: "Yuubin Documents",
-  description: "A judicial or administrative document (court filing, seizure order, content-proof letter) prepared for postal dispatch.",
-  primaryKeyPropertyApiName: "documentId",
-  titlePropertyApiName: "documentId",
+  description: "A judicial or administrative document (court filing, attachment order petition, registered mail) prepared for postal dispatch through Web Yuubin.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    documentId: str(),
+    entityId: str(),
     documentType: str(),
-    title: str(),
+    sourceFilePath: str(),
     pageCount: int(),
-    isNormalized: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objPostalDispatch = defineObject({
-  apiName: "PostalDispatch",
-  displayName: "Postal Dispatch",
-  pluralDisplayName: "Postal Dispatchs",
-  description: "A single postal dispatch event tracking the submission of a document through Web Yuubin, e-content-proof, or Letter Pack.",
-  primaryKeyPropertyApiName: "dispatchId",
-  titlePropertyApiName: "dispatchId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    dispatchId: str(),
-    channel: str(),
-    trackingNumber: str(),
+    contentDigest: str(),
     dispatchStatus: str(),
-    dispatchedAt: ts(),
-    retryCount: int(),
-    documentId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objYuubinActor = defineObject({
-  apiName: "YuubinActor",
-  displayName: "Yuubin Actor",
-  pluralDisplayName: "Yuubin Actors",
-  description: "The yuubin actor entity responsible for orchestrating document preparation and postal dispatch automation.",
-  primaryKeyPropertyApiName: "actorId",
-  titlePropertyApiName: "actorId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    actorId: str(),
-    actorName: str(),
-    isDeployed: bool(),
-    dnsResolved: bool(),
-    lastHealthCheck: ts(),
-    releaseId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -156,22 +155,53 @@ export const objA4NormalizationJob = defineObject({
   apiName: "A4NormalizationJob",
   displayName: "A4 Normalization Job",
   pluralDisplayName: "A4 Normalization Jobs",
-  description: "A job record tracking the A4 document normalization process using normalize-a4-docx.sh.",
-  primaryKeyPropertyApiName: "jobId",
-  titlePropertyApiName: "jobId",
+  description: "A processing job that normalizes a source document to A4 paper format using WeasyPrint or local scripts before dispatch.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    jobId: str(),
-    inputFilePath: str(),
-    outputFilePath: str(),
-    jobStatus: str(),
+    entityId: str(),
+    inputDigest: str(),
+    outputDigest: str(),
+    renderEngine: str(),
+    isCompleted: bool(),
     startedAt: ts(),
     completedAt: ts(),
-    documentId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objPostalDispatch = defineObject({
+  apiName: "PostalDispatch",
+  displayName: "Postal Dispatch Record",
+  pluralDisplayName: "Postal Dispatch Records",
+  description: "A record tracking the dispatch of a normalized document through Japan Post Web Yuubin or e-content-proof channels.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    trackingNumber: str(),
+    dispatchChannel: str(),
+    recipientAddress: str(),
+    dispatchAttemptCount: int(),
+    isDelivered: bool(),
+    dispatchedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -181,22 +211,51 @@ export const objXrpcEndpoint = defineObject({
   apiName: "XrpcEndpoint",
   displayName: "XRPC Endpoint",
   pluralDisplayName: "XRPC Endpoints",
-  description: "An XRPC endpoint definition used by the yuubin actor for postal service interactions.",
-  primaryKeyPropertyApiName: "endpointId",
-  titlePropertyApiName: "endpointId",
+  description: "An XRPC (AT Protocol) endpoint used by the yuubin actor for document submission, status polling, and actor identity resolution.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    endpointId: str(),
-    endpointPath: str(),
+    entityId: str(),
+    endpointUrl: str(),
     nsid: str(),
     isReachable: bool(),
-    responseTimeMs: dbl(),
-    actorId: str(),
-    dispatchId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    responseLatencyMs: dbl(),
+    lastHealthCheck: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objYuubinActor = defineObject({
+  apiName: "YuubinActor",
+  displayName: "Yuubin Actor",
+  pluralDisplayName: "Yuubin Actors",
+  description: "The yuubin actor identity registered on the AT Protocol network, responsible for automated document posting and XRPC handler routing.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    actorDid: str(),
+    dnsResolved: bool(),
+    handlerPath: str(),
+    registrationDate: ts(),
+    isActive: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -206,73 +265,31 @@ export const objYuubinRelease = defineObject({
   apiName: "YuubinRelease",
   displayName: "Yuubin Release",
   pluralDisplayName: "Yuubin Releases",
-  description: "A versioned release of the yuubin actor containing build artifacts and deployment metadata.",
-  primaryKeyPropertyApiName: "releaseId",
-  titlePropertyApiName: "releaseId",
+  description: "A versioned release artifact of the yuubin actor bundle, tracked for buildability, deployment readiness, and CI validation.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    releaseId: str(),
-    version: str(),
+    entityId: str(),
+    releaseVersion: str(),
     isBuildable: bool(),
+    bundleSizeBytes: int(),
+    ciRunId: str(),
     releasedAt: ts(),
-    buildDurationSeconds: int(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const linkDocumentDispatchedAs = defineLink({
-  apiName: "documentDispatchedAs",
-  one: {
-    object: objYuubinDocument,
-    metadata: {
-      apiName: "dispatches",
-      displayName: "dispatches",
-      pluralDisplayName: "dispatches",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objPostalDispatch,
-    metadata: {
-      apiName: "sourceDocument",
-      displayName: "sourceDocument",
-      pluralDisplayName: "sourceDocument",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "documentId",
-});
-
-export const linkActorOperatesEndpoint = defineLink({
-  apiName: "actorOperatesEndpoint",
-  one: {
-    object: objYuubinActor,
-    metadata: {
-      apiName: "endpoints",
-      displayName: "endpoints",
-      pluralDisplayName: "endpoints",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objXrpcEndpoint,
-    metadata: {
-      apiName: "operatingActor",
-      displayName: "operatingActor",
-      pluralDisplayName: "operatingActor",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "actorId",
-});
-
-export const linkDocumentNormalizedBy = defineLink({
-  apiName: "documentNormalizedBy",
+export const linkDocumentHasNormalizationJob = defineLink({
+  apiName: "documentHasNormalizationJob",
   one: {
     object: objYuubinDocument,
     metadata: {
@@ -285,13 +302,82 @@ export const linkDocumentNormalizedBy = defineLink({
   toMany: {
     object: objA4NormalizationJob,
     metadata: {
-      apiName: "normalizedDocument",
-      displayName: "normalizedDocument",
-      pluralDisplayName: "normalizedDocument",
+      apiName: "sourceDocument",
+      displayName: "sourceDocument",
+      pluralDisplayName: "sourceDocument",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "documentId",
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkDocumentDispatchedVia = defineLink({
+  apiName: "documentDispatchedVia",
+  one: {
+    object: objYuubinDocument,
+    metadata: {
+      apiName: "dispatchRecords",
+      displayName: "dispatchRecords",
+      pluralDisplayName: "dispatchRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objPostalDispatch,
+    metadata: {
+      apiName: "dispatchedDocument",
+      displayName: "dispatchedDocument",
+      pluralDisplayName: "dispatchedDocument",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkDispatchRoutedThroughEndpoint = defineLink({
+  apiName: "dispatchRoutedThroughEndpoint",
+  one: {
+    object: objPostalDispatch,
+    metadata: {
+      apiName: "routedEndpoints",
+      displayName: "routedEndpoints",
+      pluralDisplayName: "routedEndpoints",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objXrpcEndpoint,
+    metadata: {
+      apiName: "routingEndpoint",
+      displayName: "routingEndpoint",
+      pluralDisplayName: "routingEndpoint",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkEndpointServesActor = defineLink({
+  apiName: "endpointServesActor",
+  one: {
+    object: objXrpcEndpoint,
+    metadata: {
+      apiName: "servedActors",
+      displayName: "servedActors",
+      pluralDisplayName: "servedActors",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objYuubinActor,
+    metadata: {
+      apiName: "servingEndpoint",
+      displayName: "servingEndpoint",
+      pluralDisplayName: "servingEndpoint",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
 });
 
 export const linkReleaseContainsActor = defineLink({
@@ -299,9 +385,9 @@ export const linkReleaseContainsActor = defineLink({
   one: {
     object: objYuubinRelease,
     metadata: {
-      apiName: "actors",
-      displayName: "actors",
-      pluralDisplayName: "actors",
+      apiName: "containedActors",
+      displayName: "containedActors",
+      pluralDisplayName: "containedActors",
       visibility: "NORMAL",
     },
   },
@@ -314,42 +400,65 @@ export const linkReleaseContainsActor = defineLink({
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "releaseId",
+  manyForeignKeyProperty: "entityId",
 });
 
-export const linkDispatchTargetsEndpoint = defineLink({
-  apiName: "dispatchTargetsEndpoint",
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "yuubinWebPostalDispatchToRepositoryAnchor",
   one: {
-    object: objPostalDispatch,
+    object: extRepositoryAnchor as unknown as ObjectType,
     metadata: {
-      apiName: "targetEndpoints",
-      displayName: "targetEndpoints",
-      pluralDisplayName: "targetEndpoints",
+      apiName: "yuubinWebPostalDispatchGovernedRecords",
+      displayName: "yuubinWebPostalDispatchGovernedRecords",
+      pluralDisplayName: "yuubinWebPostalDispatchGovernedRecords",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objXrpcEndpoint,
+    object: objYuubinDocument,
     metadata: {
-      apiName: "servingDispatches",
-      displayName: "servingDispatches",
-      pluralDisplayName: "servingDispatches",
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "dispatchId",
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "yuubinWebPostalDispatchToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "yuubinWebPostalDispatchDomainItems",
+      displayName: "yuubinWebPostalDispatchDomainItems",
+      pluralDisplayName: "yuubinWebPostalDispatchDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objYuubinDocument,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
 });
 
 export const actionSubmitDocumentForDispatch = defineCreateObjectAction({
   objectType: objYuubinDocument,
   apiName: "submit-document-for-dispatch",
   displayName: "Submit Document for Dispatch",
-  description: "Initiates a postal dispatch for a normalized Yuubin document through the selected channel.",
+  description: "Transitions a document from pending state to normalized state, triggering A4 normalization and preparing it for postal dispatch through Web Yuubin.",
   status: "active",
   parameterConfiguration: {
-    documentId: reqStr(),
+    entityId: reqStr(),
     documentType: reqStr(),
-    title: reqStr(),
+    sourceFilePath: reqStr(),
     pageCount: reqInt(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
@@ -363,13 +472,13 @@ export const actionRunA4Normalization = defineCreateObjectAction({
   objectType: objA4NormalizationJob,
   apiName: "run-a4-normalization",
   displayName: "Run A4 Normalization",
-  description: "Triggers the normalize-a4-docx.sh script to produce an A4-compliant document.",
+  description: "Executes the A4 paper format normalization pipeline using WeasyPrint or local scripts, producing a print-ready PDF output.",
   status: "active",
   parameterConfiguration: {
-    jobId: reqStr(),
-    inputFilePath: reqStr(),
-    outputFilePath: reqStr(),
-    jobStatus: reqStr(),
+    entityId: reqStr(),
+    inputDigest: reqStr(),
+    outputDigest: reqStr(),
+    renderEngine: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -382,13 +491,13 @@ export const actionRetryFailedDispatch = defineCreateObjectAction({
   objectType: objPostalDispatch,
   apiName: "retry-failed-dispatch",
   displayName: "Retry Failed Dispatch",
-  description: "Re-attempts a failed postal dispatch with incremented retry count.",
+  description: "Re-attempts a failed postal dispatch by re-validating the tracking number, recipient address, and endpoint reachability before resubmission.",
   status: "active",
   parameterConfiguration: {
-    dispatchId: reqStr(),
-    channel: reqStr(),
+    entityId: reqStr(),
     trackingNumber: reqStr(),
-    dispatchStatus: reqStr(),
+    dispatchChannel: reqStr(),
+    recipientAddress: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -401,13 +510,13 @@ export const actionVerifyActorDnsResolution = defineCreateObjectAction({
   objectType: objYuubinActor,
   apiName: "verify-actor-dns-resolution",
   displayName: "Verify Actor DNS Resolution",
-  description: "Checks whether the actor's DNS records (yuubin.etzhayyim.com, y00b1nx9.etzhayyim.com) resolve correctly.",
+  description: "Checks whether the actor's DID and associated domain names (yuubin.etzhayyim.com, y00b1nx9.etzhayyim.com) resolve correctly across multiple DNS resolvers.",
   status: "active",
   parameterConfiguration: {
-    actorId: reqStr(),
-    actorName: reqStr(),
-    isDeployed: reqBool(),
+    entityId: reqStr(),
+    actorDid: reqStr(),
     dnsResolved: reqBool(),
+    handlerPath: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -420,13 +529,13 @@ export const actionMarkReleaseBuildable = defineCreateObjectAction({
   objectType: objYuubinRelease,
   apiName: "mark-release-buildable",
   displayName: "Mark Release Buildable",
-  description: "Updates the buildable flag after verifying that workspace dependencies resolve correctly.",
+  description: "Marks a release artifact as buildable after successful CI validation, recording the bundle size and CI run identifier.",
   status: "active",
   parameterConfiguration: {
-    releaseId: reqStr(),
-    version: reqStr(),
+    entityId: reqStr(),
+    releaseVersion: reqStr(),
     isBuildable: reqBool(),
-    releasedAt: reqTs(),
+    bundleSizeBytes: reqInt(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

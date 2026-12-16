@@ -11,16 +11,16 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace verifyActorDnsResolution {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    actorId: {
-      displayName: 'ActorId';
+    actorDid: {
+      displayName: 'ActorDid';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    actorName: {
-      displayName: 'ActorName';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -41,6 +41,12 @@ export namespace verifyActorDnsResolution {
       nullable: false;
       type: 'boolean';
     };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     executionMode: {
       displayName: 'ExecutionMode';
       multiplicity: false;
@@ -53,20 +59,32 @@ export namespace verifyActorDnsResolution {
       nullable: false;
       type: 'string';
     };
-    isDeployed: {
-      displayName: 'IsDeployed';
+    handlerPath: {
+      displayName: 'HandlerPath';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    isActive: {
+      displayName: 'IsActive';
+      multiplicity: false;
+      nullable: true;
       type: 'boolean';
     };
-    lastHealthCheck: {
-      displayName: 'LastHealthCheck';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    registrationDate: {
+      displayName: 'RegistrationDate';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
     };
-    releaseId: {
-      displayName: 'ReleaseId';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -86,12 +104,12 @@ export namespace verifyActorDnsResolution {
   };
 
   /**
-   * Checks whether the actor's DNS records (yuubin.etzhayyim.com, y00b1nx9.etzhayyim.com) resolve correctly.
+   * Checks whether the actor's DID and associated domain names (yuubin.etzhayyim.com, y00b1nx9.etzhayyim.com) resolve correctly across multiple DNS resolvers.
    */
   export interface Params {
-    readonly actorId: ActionParam.PrimitiveType<'string'>;
+    readonly actorDid: ActionParam.PrimitiveType<'string'>;
 
-    readonly actorName: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -99,15 +117,21 @@ export namespace verifyActorDnsResolution {
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
+
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isDeployed: ActionParam.PrimitiveType<'boolean'>;
+    readonly handlerPath: ActionParam.PrimitiveType<'string'>;
 
-    readonly lastHealthCheck?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly isActive?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly releaseId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly registrationDate?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +141,7 @@ export namespace verifyActorDnsResolution {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Checks whether the actor's DNS records (yuubin.etzhayyim.com, y00b1nx9.etzhayyim.com) resolve correctly.
+     * Checks whether the actor's DID and associated domain names (yuubin.etzhayyim.com, y00b1nx9.etzhayyim.com) resolve correctly across multiple DNS resolvers.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: verifyActorDnsResolution.Params,
@@ -132,29 +156,32 @@ export namespace verifyActorDnsResolution {
 }
 
 /**
- * Checks whether the actor's DNS records (yuubin.etzhayyim.com, y00b1nx9.etzhayyim.com) resolve correctly.
+ * Checks whether the actor's DID and associated domain names (yuubin.etzhayyim.com, y00b1nx9.etzhayyim.com) resolve correctly across multiple DNS resolvers.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} actorId
- * @param {ActionParam.PrimitiveType<"string">} actorName
+ * @param {ActionParam.PrimitiveType<"string">} actorDid
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} dnsResolved
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} isDeployed
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastHealthCheck]
- * @param {ActionParam.PrimitiveType<"string">} [releaseId]
+ * @param {ActionParam.PrimitiveType<"string">} handlerPath
+ * @param {ActionParam.PrimitiveType<"boolean">} [isActive]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [registrationDate]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface verifyActorDnsResolution extends ActionDefinition<verifyActorDnsResolution.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'verifyActorDnsResolution';
-    description: "Checks whether the actor's DNS records (yuubin.etzhayyim.com, y00b1nx9.etzhayyim.com) resolve correctly.";
+    description: "Checks whether the actor's DID and associated domain names (yuubin.etzhayyim.com, y00b1nx9.etzhayyim.com) resolve correctly across multiple DNS resolvers.";
     displayName: 'Verify Actor DNS Resolution';
     modifiedEntities: {
       YuubinActor: {

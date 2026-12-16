@@ -17,25 +17,34 @@ import type {
 
 export namespace A4NormalizationJob {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'completedAt'
     | 'createdAt'
-    | 'documentId'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'inputFilePath'
-    | 'jobId'
-    | 'jobStatus'
-    | 'outputFilePath'
+    | 'inputDigest'
+    | 'isCompleted'
+    | 'ontologyVerificationState'
+    | 'outputDigest'
+    | 'renderEngine'
+    | 'repositoryAnchorId'
     | 'startedAt'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly normalizedDocument: $SingleLinkAccessor<YuubinDocument>;
+    readonly sourceDocument: $SingleLinkAccessor<YuubinDocument>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -51,15 +60,15 @@ export namespace A4NormalizationJob {
     /**
      *   property status: active
      *
-     *   display name: 'DocumentId'
-     */
-    readonly documentId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -75,27 +84,39 @@ export namespace A4NormalizationJob {
     /**
      *   property status: active
      *
-     *   display name: 'InputFilePath'
+     *   display name: 'InputDigest'
      */
-    readonly inputFilePath: $PropType['string'] | undefined;
+    readonly inputDigest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'JobId'
+     *   display name: 'IsCompleted'
      */
-    readonly jobId: $PropType['string'];
+    readonly isCompleted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'JobStatus'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly jobStatus: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OutputFilePath'
+     *   display name: 'OutputDigest'
      */
-    readonly outputFilePath: $PropType['string'] | undefined;
+    readonly outputDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RenderEngine'
+     */
+    readonly renderEngine: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -135,16 +156,16 @@ export interface A4NormalizationJob extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'A4NormalizationJob';
-  primaryKeyApiName: 'jobId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: A4NormalizationJob.ObjectSet;
     props: A4NormalizationJob.Props;
     linksType: A4NormalizationJob.Links;
     strictProps: A4NormalizationJob.StrictProps;
-    requiredProps: 'jobId';
+    requiredProps: 'entityId';
     apiName: 'A4NormalizationJob';
-    description: 'A job record tracking the A4 document normalization process using normalize-a4-docx.sh.';
+    description: 'A processing job that normalizes a source document to A4 paper format using WeasyPrint or local scripts before dispatch.';
     displayName: 'A4 Normalization Job';
     icon: {
       type: 'blueprint';
@@ -153,18 +174,24 @@ export interface A4NormalizationJob extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      normalizedDocument: $ObjectMetadata.Link<YuubinDocument, false>;
+      sourceDocument: $ObjectMetadata.Link<YuubinDocument, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'jobId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -180,15 +207,15 @@ export interface A4NormalizationJob extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DocumentId'
-       */
-      documentId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -204,27 +231,39 @@ export interface A4NormalizationJob extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'InputFilePath'
+       *   display name: 'InputDigest'
        */
-      inputFilePath: $PropertyDef<'string', 'nullable', 'single'>;
+      inputDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'JobId'
+       *   display name: 'IsCompleted'
        */
-      jobId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      isCompleted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'JobStatus'
+       *   display name: 'OntologyVerificationState'
        */
-      jobStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OutputFilePath'
+       *   display name: 'OutputDigest'
        */
-      outputFilePath: $PropertyDef<'string', 'nullable', 'single'>;
+      outputDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RenderEngine'
+       */
+      renderEngine: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -246,7 +285,7 @@ export interface A4NormalizationJob extends $ObjectTypeDefinition {
     };
     rid: 'ri.A4NormalizationJob';
     status: 'ACTIVE';
-    titleProperty: 'jobId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -256,7 +295,7 @@ export const A4NormalizationJob = {
   type: 'object',
   apiName: 'A4NormalizationJob',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'jobId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.A4NormalizationJob',

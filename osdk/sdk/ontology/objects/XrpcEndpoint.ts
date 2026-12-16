@@ -1,8 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { YuubinActor } from './YuubinActor.js';
 import type { PostalDispatch } from './PostalDispatch.js';
+import type { YuubinActor } from './YuubinActor.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,32 +18,34 @@ import type {
 
 export namespace XrpcEndpoint {
   export type PropertyKeys =
-    | 'actorId'
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'dispatchId'
     | 'egressPermitted'
-    | 'endpointId'
-    | 'endpointPath'
+    | 'endpointUrl'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'isReachable'
+    | 'lastHealthCheck'
     | 'nsid'
-    | 'responseTimeMs'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'responseLatencyMs'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly operatingActor: $SingleLinkAccessor<YuubinActor>;
-    readonly servingDispatches: $SingleLinkAccessor<PostalDispatch>;
+    readonly routingEndpoint: $SingleLinkAccessor<PostalDispatch>;
+    readonly servedActors: YuubinActor.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ActorId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly actorId: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -53,27 +55,21 @@ export namespace XrpcEndpoint {
     /**
      *   property status: active
      *
-     *   display name: 'DispatchId'
-     */
-    readonly dispatchId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'EndpointId'
+     *   display name: 'EndpointUrl'
      */
-    readonly endpointId: $PropType['string'];
+    readonly endpointUrl: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'EndpointPath'
+     *   display name: 'EntityId'
      */
-    readonly endpointPath: $PropType['string'] | undefined;
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -95,15 +91,33 @@ export namespace XrpcEndpoint {
     /**
      *   property status: active
      *
+     *   display name: 'LastHealthCheck'
+     */
+    readonly lastHealthCheck: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'Nsid'
      */
     readonly nsid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ResponseTimeMs'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly responseTimeMs: $PropType['double'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ResponseLatencyMs'
+     */
+    readonly responseLatencyMs: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -137,16 +151,16 @@ export interface XrpcEndpoint extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'XrpcEndpoint';
-  primaryKeyApiName: 'endpointId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: XrpcEndpoint.ObjectSet;
     props: XrpcEndpoint.Props;
     linksType: XrpcEndpoint.Links;
     strictProps: XrpcEndpoint.StrictProps;
-    requiredProps: 'endpointId';
+    requiredProps: 'entityId';
     apiName: 'XrpcEndpoint';
-    description: 'An XRPC endpoint definition used by the yuubin actor for postal service interactions.';
+    description: 'An XRPC (AT Protocol) endpoint used by the yuubin actor for document submission, status polling, and actor identity resolution.';
     displayName: 'XRPC Endpoint';
     icon: {
       type: 'blueprint';
@@ -155,25 +169,25 @@ export interface XrpcEndpoint extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      operatingActor: $ObjectMetadata.Link<YuubinActor, false>;
-      servingDispatches: $ObjectMetadata.Link<PostalDispatch, false>;
+      routingEndpoint: $ObjectMetadata.Link<PostalDispatch, false>;
+      servedActors: $ObjectMetadata.Link<YuubinActor, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'endpointId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ActorId'
+       *   display name: 'CanonicalTargetId'
        */
-      actorId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -183,27 +197,21 @@ export interface XrpcEndpoint extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DispatchId'
-       */
-      dispatchId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EndpointId'
+       *   display name: 'EndpointUrl'
        */
-      endpointId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      endpointUrl: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EndpointPath'
+       *   display name: 'EntityId'
        */
-      endpointPath: $PropertyDef<'string', 'nullable', 'single'>;
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -225,15 +233,33 @@ export interface XrpcEndpoint extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'LastHealthCheck'
+       */
+      lastHealthCheck: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'Nsid'
        */
       nsid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ResponseTimeMs'
+       *   display name: 'OntologyVerificationState'
        */
-      responseTimeMs: $PropertyDef<'double', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ResponseLatencyMs'
+       */
+      responseLatencyMs: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -249,7 +275,7 @@ export interface XrpcEndpoint extends $ObjectTypeDefinition {
     };
     rid: 'ri.XrpcEndpoint';
     status: 'ACTIVE';
-    titleProperty: 'endpointId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -259,7 +285,7 @@ export const XrpcEndpoint = {
   type: 'object',
   apiName: 'XrpcEndpoint',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'endpointId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.XrpcEndpoint',
