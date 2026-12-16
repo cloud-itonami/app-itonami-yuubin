@@ -11,10 +11,10 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace retryFailedDispatch {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    channel: {
-      displayName: 'Channel';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -23,35 +23,35 @@ export namespace retryFailedDispatch {
       nullable: false;
       type: 'timestamp';
     };
+    dispatchAttemptCount: {
+      displayName: 'DispatchAttemptCount';
+      multiplicity: false;
+      nullable: true;
+      type: 'integer';
+    };
+    dispatchChannel: {
+      displayName: 'DispatchChannel';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     dispatchedAt: {
       displayName: 'DispatchedAt';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
     };
-    dispatchId: {
-      displayName: 'DispatchId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    dispatchStatus: {
-      displayName: 'DispatchStatus';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    documentId: {
-      displayName: 'DocumentId';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
-    };
     egressPermitted: {
       displayName: 'EgressPermitted';
       multiplicity: false;
       nullable: false;
       type: 'boolean';
+    };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     executionMode: {
       displayName: 'ExecutionMode';
@@ -65,11 +65,29 @@ export namespace retryFailedDispatch {
       nullable: false;
       type: 'string';
     };
-    retryCount: {
-      displayName: 'RetryCount';
+    isDelivered: {
+      displayName: 'IsDelivered';
       multiplicity: false;
       nullable: true;
-      type: 'integer';
+      type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    recipientAddress: {
+      displayName: 'RecipientAddress';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     trackingNumber: {
       displayName: 'TrackingNumber';
@@ -92,28 +110,34 @@ export namespace retryFailedDispatch {
   };
 
   /**
-   * Re-attempts a failed postal dispatch with incremented retry count.
+   * Re-attempts a failed postal dispatch by re-validating the tracking number, recipient address, and endpoint reachability before resubmission.
    */
   export interface Params {
-    readonly channel: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
+    readonly dispatchAttemptCount?: ActionParam.PrimitiveType<'integer'> | null;
+
+    readonly dispatchChannel: ActionParam.PrimitiveType<'string'>;
+
     readonly dispatchedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly dispatchId: ActionParam.PrimitiveType<'string'>;
-
-    readonly dispatchStatus: ActionParam.PrimitiveType<'string'>;
-
-    readonly documentId?: ActionParam.PrimitiveType<'string'> | null;
-
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly retryCount?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly isDelivered?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly recipientAddress: ActionParam.PrimitiveType<'string'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly trackingNumber: ActionParam.PrimitiveType<'string'>;
 
@@ -125,7 +149,7 @@ export namespace retryFailedDispatch {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Re-attempts a failed postal dispatch with incremented retry count.
+     * Re-attempts a failed postal dispatch by re-validating the tracking number, recipient address, and endpoint reachability before resubmission.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: retryFailedDispatch.Params,
@@ -140,22 +164,25 @@ export namespace retryFailedDispatch {
 }
 
 /**
- * Re-attempts a failed postal dispatch with incremented retry count.
+ * Re-attempts a failed postal dispatch by re-validating the tracking number, recipient address, and endpoint reachability before resubmission.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} channel
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"integer">} [dispatchAttemptCount]
+ * @param {ActionParam.PrimitiveType<"string">} dispatchChannel
  * @param {ActionParam.PrimitiveType<"timestamp">} [dispatchedAt]
- * @param {ActionParam.PrimitiveType<"string">} dispatchId
- * @param {ActionParam.PrimitiveType<"string">} dispatchStatus
- * @param {ActionParam.PrimitiveType<"string">} [documentId]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"integer">} [retryCount]
+ * @param {ActionParam.PrimitiveType<"boolean">} [isDelivered]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} recipientAddress
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"string">} trackingNumber
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
@@ -163,7 +190,7 @@ export namespace retryFailedDispatch {
 export interface retryFailedDispatch extends ActionDefinition<retryFailedDispatch.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'retryFailedDispatch';
-    description: 'Re-attempts a failed postal dispatch with incremented retry count.';
+    description: 'Re-attempts a failed postal dispatch by re-validating the tracking number, recipient address, and endpoint reachability before resubmission.';
     displayName: 'Retry Failed Dispatch';
     modifiedEntities: {
       PostalDispatch: {

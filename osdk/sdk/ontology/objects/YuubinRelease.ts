@@ -17,29 +17,45 @@ import type {
 
 export namespace YuubinRelease {
   export type PropertyKeys =
-    | 'buildDurationSeconds'
+    | 'bundleSizeBytes'
+    | 'canonicalTargetId'
+    | 'ciRunId'
     | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'isBuildable'
+    | 'ontologyVerificationState'
     | 'releasedAt'
-    | 'releaseId'
+    | 'releaseVersion'
+    | 'repositoryAnchorId'
     | 'updatedAt'
-    | 'validationDigest'
-    | 'version';
+    | 'validationDigest';
 
   export interface Links {
-    readonly actors: YuubinActor.ObjectSet;
+    readonly containedActors: YuubinActor.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BuildDurationSeconds'
+     *   display name: 'BundleSizeBytes'
      */
-    readonly buildDurationSeconds: $PropType['integer'] | undefined;
+    readonly bundleSizeBytes: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CiRunId'
+     */
+    readonly ciRunId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -52,6 +68,12 @@ export namespace YuubinRelease {
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -73,15 +95,27 @@ export namespace YuubinRelease {
     /**
      *   property status: active
      *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'ReleasedAt'
      */
     readonly releasedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ReleaseId'
+     *   display name: 'ReleaseVersion'
      */
-    readonly releaseId: $PropType['string'];
+    readonly releaseVersion: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -94,12 +128,6 @@ export namespace YuubinRelease {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'Version'
-     */
-    readonly version: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -121,16 +149,16 @@ export interface YuubinRelease extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'YuubinRelease';
-  primaryKeyApiName: 'releaseId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: YuubinRelease.ObjectSet;
     props: YuubinRelease.Props;
     linksType: YuubinRelease.Links;
     strictProps: YuubinRelease.StrictProps;
-    requiredProps: 'releaseId';
+    requiredProps: 'entityId';
     apiName: 'YuubinRelease';
-    description: 'A versioned release of the yuubin actor containing build artifacts and deployment metadata.';
+    description: 'A versioned release artifact of the yuubin actor bundle, tracked for buildability, deployment readiness, and CI validation.';
     displayName: 'Yuubin Release';
     icon: {
       type: 'blueprint';
@@ -139,24 +167,36 @@ export interface YuubinRelease extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      actors: $ObjectMetadata.Link<YuubinActor, true>;
+      containedActors: $ObjectMetadata.Link<YuubinActor, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'releaseId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'BuildDurationSeconds'
+       *   display name: 'BundleSizeBytes'
        */
-      buildDurationSeconds: $PropertyDef<'integer', 'nullable', 'single'>;
+      bundleSizeBytes: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CiRunId'
+       */
+      ciRunId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -169,6 +209,12 @@ export interface YuubinRelease extends $ObjectTypeDefinition {
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -190,15 +236,27 @@ export interface YuubinRelease extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ReleasedAt'
        */
       releasedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReleaseId'
+       *   display name: 'ReleaseVersion'
        */
-      releaseId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      releaseVersion: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -211,16 +269,10 @@ export interface YuubinRelease extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'Version'
-       */
-      version: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.YuubinRelease';
     status: 'ACTIVE';
-    titleProperty: 'releaseId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -230,7 +282,7 @@ export const YuubinRelease = {
   type: 'object',
   apiName: 'YuubinRelease',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'releaseId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.YuubinRelease',

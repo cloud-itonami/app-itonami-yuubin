@@ -1,8 +1,10 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { PostalDispatch } from './PostalDispatch.js';
 import type { A4NormalizationJob } from './A4NormalizationJob.js';
+import type { PostalDispatch } from './PostalDispatch.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,24 +20,42 @@ import type {
 
 export namespace YuubinDocument {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'contentDigest'
     | 'createdAt'
-    | 'documentId'
+    | 'dispatchStatus'
     | 'documentType'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isNormalized'
+    | 'ontologyVerificationState'
     | 'pageCount'
-    | 'title'
+    | 'repositoryAnchorId'
+    | 'sourceFilePath'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly dispatches: PostalDispatch.ObjectSet;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly dispatchRecords: PostalDispatch.ObjectSet;
     readonly normalizationJobs: A4NormalizationJob.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ContentDigest'
+     */
+    readonly contentDigest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -45,9 +65,9 @@ export namespace YuubinDocument {
     /**
      *   property status: active
      *
-     *   display name: 'DocumentId'
+     *   display name: 'DispatchStatus'
      */
-    readonly documentId: $PropType['string'];
+    readonly dispatchStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -63,6 +83,12 @@ export namespace YuubinDocument {
     /**
      *   property status: active
      *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -75,9 +101,9 @@ export namespace YuubinDocument {
     /**
      *   property status: active
      *
-     *   display name: 'IsNormalized'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isNormalized: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -87,9 +113,15 @@ export namespace YuubinDocument {
     /**
      *   property status: active
      *
-     *   display name: 'Title'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly title: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SourceFilePath'
+     */
+    readonly sourceFilePath: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -123,16 +155,16 @@ export interface YuubinDocument extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'YuubinDocument';
-  primaryKeyApiName: 'documentId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: YuubinDocument.ObjectSet;
     props: YuubinDocument.Props;
     linksType: YuubinDocument.Links;
     strictProps: YuubinDocument.StrictProps;
-    requiredProps: 'documentId';
+    requiredProps: 'entityId';
     apiName: 'YuubinDocument';
-    description: 'A judicial or administrative document (court filing, seizure order, content-proof letter) prepared for postal dispatch.';
+    description: 'A judicial or administrative document (court filing, attachment order petition, registered mail) prepared for postal dispatch through Web Yuubin.';
     displayName: 'Yuubin Document';
     icon: {
       type: 'blueprint';
@@ -141,19 +173,33 @@ export interface YuubinDocument extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      dispatches: $ObjectMetadata.Link<PostalDispatch, true>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      dispatchRecords: $ObjectMetadata.Link<PostalDispatch, true>;
       normalizationJobs: $ObjectMetadata.Link<A4NormalizationJob, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'documentId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ContentDigest'
+       */
+      contentDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -163,9 +209,9 @@ export interface YuubinDocument extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DocumentId'
+       *   display name: 'DispatchStatus'
        */
-      documentId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      dispatchStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -181,6 +227,12 @@ export interface YuubinDocument extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -193,9 +245,9 @@ export interface YuubinDocument extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsNormalized'
+       *   display name: 'OntologyVerificationState'
        */
-      isNormalized: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -205,9 +257,15 @@ export interface YuubinDocument extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Title'
+       *   display name: 'RepositoryAnchorId'
        */
-      title: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SourceFilePath'
+       */
+      sourceFilePath: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -223,7 +281,7 @@ export interface YuubinDocument extends $ObjectTypeDefinition {
     };
     rid: 'ri.YuubinDocument';
     status: 'ACTIVE';
-    titleProperty: 'documentId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -233,7 +291,7 @@ export const YuubinDocument = {
   type: 'object',
   apiName: 'YuubinDocument',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'documentId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.YuubinDocument',

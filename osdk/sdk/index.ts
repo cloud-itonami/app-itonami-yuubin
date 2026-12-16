@@ -12,6 +12,8 @@ export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
   A4NormalizationJob,
+  RepositoryAnchor,
+  SekaiShushuDomain,
   PostalDispatch,
   XrpcEndpoint,
   YuubinActor,

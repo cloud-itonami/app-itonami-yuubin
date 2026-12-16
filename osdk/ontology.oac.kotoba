@@ -2,115 +2,135 @@
 ; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
 ; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
 
-(ontology cloud.itonami.yuubinwebposting.ontology
+(ontology cloud.itonami.yuubinwebpostaldispatch.ontology
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-yuubin")
-  (:iri-base "https://itonami.cloud/ns/yuubin-web-posting#")
+  (:iri-base "https://itonami.cloud/ns/yuubin-web-postal-dispatch#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
-  (class :yuubin-web-posting/YuubinDocument
+  (class :yuubin-web-postal-dispatch/YuubinDocument
     (:extends [:kotoba/Resource])
-    (:implements [:yuubin-web-posting/DomainGovernedArtifact])
-    (:primary-key :yuubin-web-posting/documentId)
-    (:required [:yuubin-web-posting/documentId :yuubin-web-posting/documentType :yuubin-web-posting/title :yuubin-web-posting/pageCount :yuubin-web-posting/isNormalized])
-    (:invariant "A YuubinDocument must have isNormalized=true before any PostalDispatch can be created for it.")
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :yuubin-web-postal-dispatch/entityId)
+    (:required [:yuubin-web-postal-dispatch/entityId :yuubin-web-postal-dispatch/documentType :yuubin-web-postal-dispatch/sourceFilePath :yuubin-web-postal-dispatch/pageCount :yuubin-web-postal-dispatch/contentDigest :yuubin-web-postal-dispatch/dispatchStatus])
+    (:invariant "A document must complete A4 normalization before dispatch is permitted; dispatchStatus cannot transition to 'dispatched' without a completed")
     (:meaning "governs"))
 
-  (class :yuubin-web-posting/PostalDispatch
+  (class :yuubin-web-postal-dispatch/A4NormalizationJob
     (:extends [:kotoba/Resource])
-    (:implements [:yuubin-web-posting/DomainGovernedArtifact])
-    (:primary-key :yuubin-web-posting/dispatchId)
-    (:required [:yuubin-web-posting/dispatchId :yuubin-web-posting/channel :yuubin-web-posting/trackingNumber :yuubin-web-posting/dispatchStatus :yuubin-web-posting/dispatchedAt :yuubin-web-posting/retryCount :yuubin-web-posting/documentId])
-    (:invariant "A PostalDispatch with channel=courtFiling must not use channel=fax; fax is prohibited for new court filings.")
-    (:meaning "constrains"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :yuubin-web-postal-dispatch/entityId)
+    (:required [:yuubin-web-postal-dispatch/entityId :yuubin-web-postal-dispatch/inputDigest :yuubin-web-postal-dispatch/outputDigest :yuubin-web-postal-dispatch/renderEngine :yuubin-web-postal-dispatch/isCompleted :yuubin-web-postal-dispatch/startedAt :yuubin-web-postal-dispatch/completedAt])
+    (:invariant "No PostalDispatch may be initiated against an XrpcEndpoint where isReachable is false; DNS resolution must be verified before any egress att")
+    (:meaning "enforces"))
 
-  (class :yuubin-web-posting/YuubinActor
+  (class :yuubin-web-postal-dispatch/PostalDispatch
     (:extends [:kotoba/Resource])
-    (:implements [:yuubin-web-posting/DomainGovernedArtifact])
-    (:primary-key :yuubin-web-posting/actorId)
-    (:required [:yuubin-web-posting/actorId :yuubin-web-posting/actorName :yuubin-web-posting/isDeployed :yuubin-web-posting/dnsResolved :yuubin-web-posting/lastHealthCheck :yuubin-web-posting/releaseId])
-    (:invariant "A YuubinActor with isDeployed=false must have dnsResolved=false; no handler can serve traffic without DNS resolution.")
-    (:meaning "governs"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :yuubin-web-postal-dispatch/entityId)
+    (:required [:yuubin-web-postal-dispatch/entityId :yuubin-web-postal-dispatch/trackingNumber :yuubin-web-postal-dispatch/dispatchChannel :yuubin-web-postal-dispatch/recipientAddress :yuubin-web-postal-dispatch/dispatchAttemptCount :yuubin-web-postal-dispatch/isDelivered :yuubin-web-postal-dispatch/dispatchedAt])
+    (:invariant "Every YuubinActor must have a corresponding XrpcEndpoint with matching NSID; an actor without a resolved DNS record is considered inactive.")
+    (:meaning "binds"))
 
-  (class :yuubin-web-posting/A4NormalizationJob
+  (class :yuubin-web-postal-dispatch/XrpcEndpoint
     (:extends [:kotoba/Resource])
-    (:implements [:yuubin-web-posting/DomainGovernedArtifact])
-    (:primary-key :yuubin-web-posting/jobId)
-    (:required [:yuubin-web-posting/jobId :yuubin-web-posting/inputFilePath :yuubin-web-posting/outputFilePath :yuubin-web-posting/jobStatus :yuubin-web-posting/startedAt :yuubin-web-posting/completedAt :yuubin-web-posting/documentId])
-    (:invariant "An A4NormalizationJob with jobStatus=completed must have a non-null completedAt timestamp.")
-    (:meaning "constrains"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :yuubin-web-postal-dispatch/entityId)
+    (:required [:yuubin-web-postal-dispatch/entityId :yuubin-web-postal-dispatch/endpointUrl :yuubin-web-postal-dispatch/nsid :yuubin-web-postal-dispatch/isReachable :yuubin-web-postal-dispatch/responseLatencyMs :yuubin-web-postal-dispatch/lastHealthCheck])
+    (:invariant "A YuubinRelease cannot be marked buildable unless all contained YuubinActors have dnsResolved set to true and all associated XrpcEndpoints r")
+    (:meaning "gates"))
 
-  (class :yuubin-web-posting/XrpcEndpoint
+  (class :yuubin-web-postal-dispatch/YuubinActor
     (:extends [:kotoba/Resource])
-    (:implements [:yuubin-web-posting/DomainGovernedArtifact])
-    (:primary-key :yuubin-web-posting/endpointId)
-    (:required [:yuubin-web-posting/endpointId :yuubin-web-posting/endpointPath :yuubin-web-posting/nsid :yuubin-web-posting/isReachable :yuubin-web-posting/responseTimeMs :yuubin-web-posting/actorId :yuubin-web-posting/dispatchId])
-    (:invariant "An XrpcEndpoint with isReachable=false must have responseTimeMs=0.0; unreachable endpoints cannot report response times.")
-    (:meaning "governs"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :yuubin-web-postal-dispatch/entityId)
+    (:required [:yuubin-web-postal-dispatch/entityId :yuubin-web-postal-dispatch/actorDid :yuubin-web-postal-dispatch/dnsResolved :yuubin-web-postal-dispatch/handlerPath :yuubin-web-postal-dispatch/registrationDate :yuubin-web-postal-dispatch/isActive])
+    (:invariant "Each PostalDispatch must carry a unique trackingNumber; retry-failed-dispatch increments dispatchAttemptCount but never creates a duplicate")
+    (:meaning "ensures"))
 
-  (class :yuubin-web-posting/YuubinRelease
+  (class :yuubin-web-postal-dispatch/YuubinRelease
     (:extends [:kotoba/Resource])
-    (:implements [:yuubin-web-posting/DomainGovernedArtifact])
-    (:primary-key :yuubin-web-posting/releaseId)
-    (:required [:yuubin-web-posting/releaseId :yuubin-web-posting/version :yuubin-web-posting/isBuildable :yuubin-web-posting/releasedAt :yuubin-web-posting/buildDurationSeconds])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :yuubin-web-postal-dispatch/entityId)
+    (:required [:yuubin-web-postal-dispatch/entityId :yuubin-web-postal-dispatch/releaseVersion :yuubin-web-postal-dispatch/isBuildable :yuubin-web-postal-dispatch/bundleSizeBytes :yuubin-web-postal-dispatch/ciRunId :yuubin-web-postal-dispatch/releasedAt])
     (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
-    (:meaning "A versioned release of the yuubin actor containing build artifacts and deployment metadata."))
+    (:meaning "A versioned release artifact of the yuubin actor bundle, tracked for buildability, deployment readiness, and CI validation."))
 
-  (relation :yuubin-web-posting/documentDispatchedAs
-    (:from :yuubin-web-posting/YuubinDocument)
-    (:to :yuubin-web-posting/PostalDispatch)
-    (:foreign-key :yuubin-web-posting/documentId))
+  (relation :yuubin-web-postal-dispatch/documentHasNormalizationJob
+    (:from :yuubin-web-postal-dispatch/YuubinDocument)
+    (:to :yuubin-web-postal-dispatch/A4NormalizationJob)
+    (:foreign-key :yuubin-web-postal-dispatch/entityId))
 
-  (relation :yuubin-web-posting/actorOperatesEndpoint
-    (:from :yuubin-web-posting/YuubinActor)
-    (:to :yuubin-web-posting/XrpcEndpoint)
-    (:foreign-key :yuubin-web-posting/actorId))
+  (relation :yuubin-web-postal-dispatch/documentDispatchedVia
+    (:from :yuubin-web-postal-dispatch/YuubinDocument)
+    (:to :yuubin-web-postal-dispatch/PostalDispatch)
+    (:foreign-key :yuubin-web-postal-dispatch/entityId))
 
-  (relation :yuubin-web-posting/documentNormalizedBy
-    (:from :yuubin-web-posting/YuubinDocument)
-    (:to :yuubin-web-posting/A4NormalizationJob)
-    (:foreign-key :yuubin-web-posting/documentId))
+  (relation :yuubin-web-postal-dispatch/dispatchRoutedThroughEndpoint
+    (:from :yuubin-web-postal-dispatch/PostalDispatch)
+    (:to :yuubin-web-postal-dispatch/XrpcEndpoint)
+    (:foreign-key :yuubin-web-postal-dispatch/entityId))
 
-  (relation :yuubin-web-posting/releaseContainsActor
-    (:from :yuubin-web-posting/YuubinRelease)
-    (:to :yuubin-web-posting/YuubinActor)
-    (:foreign-key :yuubin-web-posting/releaseId))
+  (relation :yuubin-web-postal-dispatch/endpointServesActor
+    (:from :yuubin-web-postal-dispatch/XrpcEndpoint)
+    (:to :yuubin-web-postal-dispatch/YuubinActor)
+    (:foreign-key :yuubin-web-postal-dispatch/entityId))
 
-  (relation :yuubin-web-posting/dispatchTargetsEndpoint
-    (:from :yuubin-web-posting/PostalDispatch)
-    (:to :yuubin-web-posting/XrpcEndpoint)
-    (:foreign-key :yuubin-web-posting/dispatchId))
+  (relation :yuubin-web-postal-dispatch/releaseContainsActor
+    (:from :yuubin-web-postal-dispatch/YuubinRelease)
+    (:to :yuubin-web-postal-dispatch/YuubinActor)
+    (:foreign-key :yuubin-web-postal-dispatch/entityId))
 
-  (action :yuubin-web-posting/submit-document-for-dispatch
-    (:target :yuubin-web-posting/YuubinDocument)
+  (cross-relation :yuubin-web-postal-dispatch/yuubinWebPostalDispatchToRepositoryAnchor
+    (:from :yuubin-web-postal-dispatch/YuubinDocument)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :yuubin-web-postal-dispatch/repositoryAnchorId))
+
+  (cross-relation :yuubin-web-postal-dispatch/yuubinWebPostalDispatchToCanonicalParent
+    (:from :yuubin-web-postal-dispatch/YuubinDocument)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :yuubin-web-postal-dispatch/canonicalTargetId))
+
+  (action :yuubin-web-postal-dispatch/submit-document-for-dispatch
+    (:target :yuubin-web-postal-dispatch/YuubinDocument)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Initiates a postal dispatch for a normalized Yuubin document through the selected channel."))
+    (:meaning "Transitions a document from pending state to normalized state, triggering A4 normalization and preparing it for postal dispatch through Web Yuubin."))
 
-  (action :yuubin-web-posting/run-a4-normalization
-    (:target :yuubin-web-posting/A4NormalizationJob)
+  (action :yuubin-web-postal-dispatch/run-a4-normalization
+    (:target :yuubin-web-postal-dispatch/A4NormalizationJob)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Triggers the normalize-a4-docx.sh script to produce an A4-compliant document."))
+    (:meaning "Executes the A4 paper format normalization pipeline using WeasyPrint or local scripts, producing a print-ready PDF output."))
 
-  (action :yuubin-web-posting/retry-failed-dispatch
-    (:target :yuubin-web-posting/PostalDispatch)
+  (action :yuubin-web-postal-dispatch/retry-failed-dispatch
+    (:target :yuubin-web-postal-dispatch/PostalDispatch)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Re-attempts a failed postal dispatch with incremented retry count."))
+    (:meaning "Re-attempts a failed postal dispatch by re-validating the tracking number, recipient address, and endpoint reachability before resubmission."))
 
-  (action :yuubin-web-posting/verify-actor-dns-resolution
-    (:target :yuubin-web-posting/YuubinActor)
+  (action :yuubin-web-postal-dispatch/verify-actor-dns-resolution
+    (:target :yuubin-web-postal-dispatch/YuubinActor)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Checks whether the actor's DNS records (yuubin.etzhayyim.com, y00b1nx9.etzhayyim.com) resolve correctly."))
+    (:meaning "Checks whether the actor's DID and associated domain names (yuubin.etzhayyim.com, y00b1nx9.etzhayyim.com) resolve correctly across multiple DNS resolvers."))
 
-  (action :yuubin-web-posting/mark-release-buildable
-    (:target :yuubin-web-posting/YuubinRelease)
+  (action :yuubin-web-postal-dispatch/mark-release-buildable
+    (:target :yuubin-web-postal-dispatch/YuubinRelease)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Updates the buildable flag after verifying that workspace dependencies resolve correctly."))
+    (:meaning "Marks a release artifact as buildable after successful CI validation, recording the bundle size and CI run identifier."))
 
 )
